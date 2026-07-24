@@ -7,8 +7,8 @@
   "type": "module",
   "main": "src/app.mjs",
   "scripts": {
-    "dev": "nodemon src/app.mjs",
-    "test": "jest --coverage"
+    "dev": "nodemon src/server.mjs",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --detectOpenHandles --verbose"
   },
   "devDependencies": {
     "jest": "^30.4.2",
