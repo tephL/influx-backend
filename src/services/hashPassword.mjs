@@ -6,3 +6,7 @@ export function hashPassword(password){
     const salt = bcrypt.genSaltSync(saltRounds);
     return bcrypt.hashSync(password, salt);
 }
+
+export function compareHashed(plain, hashed){
+    return bcrypt.compareSync(plain, hashed);
+}
