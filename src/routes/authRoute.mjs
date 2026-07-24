@@ -11,4 +11,18 @@ route.post('/login',
     authCtl.login
 );
 
+route.get('/status',
+    authCtl.status
+);
+
+route.delete('/logout',
+    (req, res) => {
+        res.clearCookie('token', {
+            httpOnly: true, 
+            secure: true, 
+        });
+        return res.sendStatus(200);
+    }
+);
+
 export default route;

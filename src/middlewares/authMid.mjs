@@ -1,4 +1,7 @@
 import { body } from "express-validator"
+import jwt from 'jsonwebtoken';
+import { configDotenv } from "dotenv";
+configDotenv();
 
 export const validateLogin = [
     body('email')
@@ -12,3 +15,16 @@ export const validateLogin = [
         .isLength({ min: 8 })
         .withMessage("Password must be atleast 8 characters")
 ]
+
+export function isLoggedIn(req, res, next){
+    const rawCookie = req.headers.cookie;
+    const token = String(rawCookie).split("=")[1];
+    if(!token) return res.sendStatus(401);
+
+    jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+        if(err) return res.sendStatus(403);
+        console.log(decoded);
+    });
+
+    next();
+}

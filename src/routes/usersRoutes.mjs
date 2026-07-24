@@ -1,9 +1,11 @@
 import { Router } from "express";
 import * as userMid from "../middlewares/usersMid.mjs";
+import * as authMid from "../middlewares/authMid.mjs";
 import * as helperMid from "../middlewares/helpersMid.mjs";
 import * as userCtl from "../controllers/usersCtl.mjs";
 
 const router = Router();
+router.use(authMid.isLoggedIn);
 
 router.post('/', 
     userMid.validateNewUser,
