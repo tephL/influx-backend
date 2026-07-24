@@ -12,10 +12,12 @@ route.post('/login',
 );
 
 route.get('/status',
+    authMid.isLoggedIn,
     authCtl.status
 );
 
 route.delete('/logout',
+    authMid.isLoggedIn,
     (req, res) => {
         res.clearCookie('token', {
             httpOnly: true, 
