@@ -7,10 +7,13 @@
   "type": "module",
   "main": "src/app.mjs",
   "scripts": {
-    "dev": "nodemon src/app.mjs"
+    "dev": "nodemon src/app.mjs",
+    "test": "jest --coverage"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "jest": "^30.4.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
