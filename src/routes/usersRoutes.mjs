@@ -6,6 +6,7 @@ import * as userCtl from "../controllers/usersCtl.mjs";
 
 const router = Router();
 router.use(authMid.isLoggedIn);
+router.use(authMid.isAdmin);
 
 router.post('/', 
     userMid.validateNewUser,
