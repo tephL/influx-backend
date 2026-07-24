@@ -16,6 +16,14 @@ export async function getUsers({ page, limit }){
     return users.rows;
 }
 
+export async function getUserByEmail(email){
+    const user = await pool.query(
+        "SELECT * FROM users WHERE email = $1", 
+        [email]
+    );
+    return user.rows;
+}
+
 export async function updateUser({ user_id, ...updates }){
     let ctr = 2;
     const values = [user_id];
