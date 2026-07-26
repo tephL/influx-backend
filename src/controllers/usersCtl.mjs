@@ -32,6 +32,7 @@ export async function getUsers(req, res){
 export async function updateUser(req, res){
     try{
         const { user_id, ...rest } = matchedData(req);
+        if(Object.keys(rest).length == 0) return res.sendStatus(204);
         const update = await userServ.updateUser({ user_id, ...rest });
         return res.sendStatus(200);
     } catch(e){
