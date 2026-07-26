@@ -20,3 +20,15 @@ CREATE TABLE users(
     CONSTRAINT fk_user_role FOREIGN KEY (role_id) REFERENCES roles(role_id)
 );
 
+CREATE TABLE products(
+    product_id SERIAL, 
+    name VARCHAR NOT NULL, 
+    price NUMERIC NOT NULL, 
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    archived_at TIMESTAMPTZ,
+    user_id INT,
+
+    CONSTRAINT pk_product PRIMARY KEY (product_id),
+    CONSTRAINT fk_product_user FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+);
