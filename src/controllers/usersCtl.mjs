@@ -14,15 +14,19 @@ export async function createUser(req, res ){
 }
 
 export async function getUsers(req, res){
-    const { page, limit } = matchedData(req);
-    const users = await userServ.getUsers({ page, limit });
-    if(users.length < 1) return res.sendStatus(204);
+    try{
+        const { page, limit } = matchedData(req);
+        const users = await userServ.getUsers({ page, limit });
+        if(users.length < 1) return res.sendStatus(204);
 
-    const isLastPage = users.length <= limit;
-    return res.status(200).json({
-        users: users.slice(0, limit),
-        lastPage: isLastPage
-    })
+        const isLastPage = users.length <= limit;
+        return res.status(200).json({
+            users: users.slice(0, limit),
+            lastPage: isLastPage
+        })
+    } catch(err){
+        return res.sendStatus(500);
+    }
 }
 
 export async function updateUser(req, res){

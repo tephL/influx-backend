@@ -10,7 +10,7 @@ export async function createUser({email, password }){
 
 export async function getUsers({ page, limit }){
     const users = await pool.query(
-        "SELECT * FROM users WHERE archived_at IS NULL OFFSET $1 LIMIT $2",
+        "SELECT * FROM users WHERE archived_at IS NULL ORDER BY user_id OFFSET $1 LIMIT $2",
         [(page - 1) * limit, limit + 1]
     );
     return users.rows;
