@@ -9,6 +9,6 @@ export const validateNewProduct = [
     body('price')
         .notEmpty()
         .withMessage("Price must be provided")
-        .isInt()
-        .withMessage("Price must be an integer")
+        .isFloat()
+        .withMessage("Price must be an float value")
 ]
