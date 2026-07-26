@@ -7,3 +7,11 @@ export async function createProduct({ user_id, name, price }){
     );
     return p.rows;
 }
+
+export async function getProducts({ user_id, page, limit }){
+    const p = await pool.query(
+        "SELECT * FROM products WHERE user_id = $1 ORDER BY product_id OFFSET $2 LIMIT $3",
+        [user_id, limit * (page - 1), limit]
+    );
+    return p.rows;
+}

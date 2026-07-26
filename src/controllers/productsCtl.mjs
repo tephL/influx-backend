@@ -14,3 +14,20 @@ export async function createProduct(req, res){
         return res.sendStatus(500);
     }
 }
+
+export async function getProducts(req, res){
+    try{
+        const { limit, page } = matchedData(req);
+        const { user_id } = authMid.jwtDecoder(req.headers.cookie);
+        if(!user_id) return res.sendStatus(401);
+        const ps = await productsServ.getProducts({ limit: limit + 1, page, user_id });
+        const isLast = ps.length <= limit;
+        return res.status(200).json({ 
+            lastPage: isLast,
+            products: ps.slice(0, limit)
+        });
+    } catch(err){
+        console.log(e);
+        return res.sendStatus(500);
+    }
+}

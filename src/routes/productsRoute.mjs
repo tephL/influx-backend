@@ -13,4 +13,10 @@ router.post('/',
     productsCtl.createProduct
 );
 
+router.get('/',
+    helpersMid.paginationHelper,
+    helpersMid.catchValidationErr,
+    productsCtl.getProducts
+);
+
 export default router;
