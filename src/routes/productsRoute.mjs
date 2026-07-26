@@ -19,6 +19,14 @@ router.get('/',
     productsCtl.getProducts
 );
 
+router.patch('/:product_id',
+    helpersMid.isParamInt('product_id'),
+    helpersMid.catchValidationErr,
+    productsMid.validateUpdateProduct,
+    helpersMid.catchValidationErr,
+    productsCtl.updateProduct
+);
+
 router.delete('/:product_id',
     helpersMid.isParamInt('product_id'),
     helpersMid.catchValidationErr,

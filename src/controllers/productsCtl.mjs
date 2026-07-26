@@ -32,6 +32,21 @@ export async function getProducts(req, res){
     }
 }
 
+export async function updateProduct(req, res){
+    try{
+        const { product_id, ...updates } = matchedData(req);
+        console.log(updates);
+        if(Object.keys(updates).length == 0) return res.sendStatus(204);
+        const { user_id } = authMid.jwtDecoder(req.headers.cookie);
+        if(!user_id) return res.sendStatus(401);
+        const p = await productsServ.updateProduct({ product_id, user_id, ...updates });
+        return res.sendStatus(201);
+    } catch(err){
+        console.log(err);
+        return res.sendStatus(500);
+    }
+}
+
 export async function archiveProduct(req, res){
     try{
         const { product_id } = matchedData(req);
