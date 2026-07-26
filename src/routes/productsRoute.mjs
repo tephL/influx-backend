@@ -19,4 +19,10 @@ router.get('/',
     productsCtl.getProducts
 );
 
+router.delete('/:product_id',
+    helpersMid.isParamInt('product_id'),
+    helpersMid.catchValidationErr,
+    productsCtl.archiveProduct
+);
+
 export default router;

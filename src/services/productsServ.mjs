@@ -15,3 +15,11 @@ export async function getProducts({ user_id, page, limit }){
     );
     return p.rows;
 }
+
+export async function archiveProduct({ user_id, product_id }){
+    const p = await pool.query(
+        "UPDATE products SET archived_at = NOW() WHERE user_id = $1 AND product_id = $2",
+        [user_id, product_id]
+    );
+    return p.rows;
+}

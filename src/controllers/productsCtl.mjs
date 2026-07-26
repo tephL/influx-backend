@@ -31,3 +31,16 @@ export async function getProducts(req, res){
         return res.sendStatus(500);
     }
 }
+
+export async function archiveProduct(req, res){
+    try{
+        const { product_id } = matchedData(req);
+        const { user_id } = authMid.jwtDecoder(req.headers.cookie);
+        if(!user_id) return res.sendStatus(401);
+        const ps = await productsServ.archiveProduct({ user_id, product_id });
+        return res.sendStatus(204);
+    } catch(err){
+        console.log(e);
+        return res.sendStatus(500);
+    }
+}
