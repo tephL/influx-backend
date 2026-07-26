@@ -1,8 +1,16 @@
 import { Router } from "express";
+import * as productsMid from '../middlewares/productsMid.mjs';
+import * as helpersMid from '../middlewares/helpersMid.mjs';
+import * as authMid from '../middlewares/authMid.mjs';
+import * as productsCtl from '../controllers/productsCtl.mjs';
 
 const router = Router();
+router.use(authMid.isLoggedIn);
 
 router.post('/', 
+    productsMid.validateNewProduct, 
+    helpersMid.catchValidationErr,
+    productsCtl.createProduct
 );
 
 export default router;
